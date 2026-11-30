@@ -26,9 +26,6 @@ A free, privacy-first interactive Python self-study course and certification stu
 - **Live Executive Certificate & Client-Side PDF Export**  
   Passing a single level unlocks a parchment-and-navy **Certificate of Completion** (`Python Path Assessment — [Beginner / Intermediate / Advanced] Python Certificate`), while passing all three tiers in the Full Tiered Assessment unlocks a distinct gold-framed **Complete Python Certificate** (`ALL 3 TIERS` seal). Learners can enter or edit their name right before exporting and download a high-resolution A4 landscape PDF generated locally via HTML5 Canvas (`2×` scale) and `jsPDF`, featuring a Completion Date (`DD/MM/YYYY`) and an on-device **Certificate ID** (`CERT-XXXXXX`).
 
-  Sample certificate PDF: [python-path-complete-certificate-emma-hicks.pdf](https://github.com/user-attachments/files/35475492/python-path-complete-certificate-emma-hicks.pdf)
-
-
 - **Filterable Python Cheat Sheet**  
   Copyable syntax reference snippets filterable by **All**, **Beginner**, **Intermediate**, and **Advanced** topics, accessible anytime from the top navigation bar.
 
