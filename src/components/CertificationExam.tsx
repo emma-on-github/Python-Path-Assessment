@@ -271,6 +271,17 @@ export function CertificationExam({
     }
   };
 
+  const handleReviseExam = () => {
+    const firstMissedIndex = activeQuestions.findIndex(
+      (q) => !examState.answersById[q.id]?.passed
+    );
+    onUpdateExamState((prev) => ({
+      ...prev,
+      phase: "active",
+      currentIndex: firstMissedIndex >= 0 ? firstMissedIndex : 0,
+    }));
+  };
+
   const handleRetakeExam = () => {
     const fresh = createInitialExamState(examState.selectedTrack);
     onUpdateExamState(() => ({
@@ -420,10 +431,26 @@ export function CertificationExam({
   // =========================================================================
   if (examState.phase === "results") {
     const targetBand: ExamBand =
-      examState.selectedTrack === "Full" ? "Beginner" : examState.selectedTrack;
+      examState.selectedTrack === "Full"
+        ? !bandSummary.beginnerPassed
+          ? "Beginner"
+          : !bandSummary.intermediatePassed
+            ? "Intermediate"
+            : "Advanced"
+        : examState.selectedTrack;
     const missedInTargetBand = activeQuestions.filter(
       (q) => q.band === targetBand && !examState.answersById[q.id]?.passed
     );
+    const targetBandScore =
+      targetBand === "Beginner"
+        ? bandSummary.beginnerScore
+        : targetBand === "Intermediate"
+          ? bandSummary.intermediateScore
+          : bandSummary.advancedScore;
+    const showRecommendationBox =
+      examState.selectedTrack === "Full"
+        ? bandSummary.awardedLevel !== "Complete" && missedInTargetBand.length > 0
+        : !bandSummary.awardedLevel && missedInTargetBand.length > 0;
 
     return (
       <div className="mx-auto max-w-5xl space-y-6">
@@ -457,11 +484,19 @@ export function CertificationExam({
               </button>
               <button
                 type="button"
+                onClick={handleReviseExam}
+                className="inline-flex items-center gap-2 rounded-lg border border-sky-300 bg-sky-50 px-3.5 py-2 text-sm font-semibold text-sky-800 transition-colors hover:bg-sky-100 whitespace-nowrap shrink-0"
+              >
+                <ArrowLeft className="h-4 w-4" aria-hidden="true" />
+                <span>Revise Answers</span>
+              </button>
+              <button
+                type="button"
                 onClick={handleRetakeExam}
                 className="inline-flex items-center gap-2 rounded-lg border border-slate-300 bg-white px-3.5 py-2 text-sm font-semibold text-slate-800 transition-colors hover:bg-slate-50 whitespace-nowrap shrink-0"
               >
                 <RotateCcw className="h-4 w-4" aria-hidden="true" />
-                <span>Retake Exam</span>
+                <span>Start Fresh</span>
               </button>
             </div>
           </div>
@@ -550,19 +585,97 @@ export function CertificationExam({
             </div>
           )}
 
-          {/* Supportive Breakdown when selected track did not pass */}
-          {!bandSummary.awardedLevel && (
+          {/* Question-by-Question Feedback */}
+          <div className="mt-6">
+            <h3 className="text-base font-bold text-slate-900">Question-by-Question Breakdown</h3>
+            <div className="mt-3 space-y-2.5">
+              {activeQuestions.map((q, idx) => {
+                const ans = examState.answersById[q.id];
+                const passed = Boolean(ans?.passed);
+                const codeUnchanged =
+                  !ans?.attempted &&
+                  (ans?.code.trim() ?? "") === q.starterCode.trim();
+                const feedbackText = passed
+                  ? null
+                  : codeUnchanged
+                    ? "Not attempted yet — edit the starter code to answer this question."
+                    : ans?.lastResult?.errorType
+                      ? ans.lastResult.friendlyTip || `${ans.lastResult.errorType}: check your syntax and try again.`
+                      : ans?.lastResult?.testMessage || "Check your output or return value against the example.";
+
+                return (
+                  <div
+                    key={q.id}
+                    className={`flex flex-col justify-between gap-3 rounded-lg border p-3.5 sm:flex-row sm:items-center ${
+                      passed
+                        ? "border-emerald-200 bg-emerald-50/40"
+                        : "border-amber-200 bg-amber-50/50"
+                    }`}
+                  >
+                    <div className="min-w-0 flex-1">
+                      <div className="flex flex-wrap items-center gap-2 text-sm font-semibold">
+                        {passed ? (
+                          <CheckCircle2 className="h-4 w-4 shrink-0 text-emerald-600" aria-hidden="true" />
+                        ) : (
+                          <AlertCircle className="h-4 w-4 shrink-0 text-amber-700" aria-hidden="true" />
+                        )}
+                        <span className="text-slate-900">
+                          Q{idx + 1}: {q.title}
+                        </span>
+                        <span className="text-xs font-medium text-slate-500">
+                          ({q.band} · {q.topic})
+                        </span>
+                      </div>
+                      {feedbackText && (
+                        <p className="mt-1 pl-6 text-xs leading-relaxed text-amber-900">
+                          {feedbackText}
+                        </p>
+                      )}
+                    </div>
+
+                    {!passed && (
+                      <div className="flex shrink-0 flex-wrap items-center gap-2 pl-6 sm:pl-0">
+                        <button
+                          type="button"
+                          onClick={() =>
+                            onUpdateExamState((prev) => ({
+                              ...prev,
+                              phase: "active",
+                              currentIndex: idx,
+                            }))
+                          }
+                          className="rounded-md border border-slate-300 bg-white px-3 py-1.5 text-xs font-semibold text-slate-800 transition-colors hover:bg-slate-50 whitespace-nowrap"
+                        >
+                          Edit Answer
+                        </button>
+                        <button
+                          type="button"
+                          onClick={() =>
+                            onReviewLesson(getModuleIdForBand(q.band), q.recommendedLessonId)
+                          }
+                          className="rounded-md border border-amber-300 bg-white px-3 py-1.5 text-xs font-semibold text-amber-900 transition-colors hover:bg-amber-50 whitespace-nowrap"
+                        >
+                          Review Lesson
+                        </button>
+                      </div>
+                    )}
+                  </div>
+                );
+              })}
+            </div>
+          </div>
+
+          {/* Supportive Breakdown when target band did not reach 4/5 */}
+          {showRecommendationBox && (
             <div className="mt-6 rounded-xl border border-amber-200 bg-amber-50/60 p-5">
               <h3 className="text-base font-bold text-amber-950">
                 Recommended Self-Study Lessons Before Retaking
               </h3>
               <p className="mt-1 text-sm leading-relaxed text-amber-900">
-                You scored{" "}
-                {examState.selectedTrack === "Full"
-                  ? bandSummary.beginnerScore
-                  : bandSummary.activePassed}{" "}
-                / 5 (4 / 5 is needed to unlock the {targetBand} Python Certificate). Review these topics in{" "}
-                <strong>{getModuleTitleForBand(targetBand)}</strong> and try again:
+                You scored {targetBandScore} / 5 on the {targetBand} band (4 / 5 is needed to unlock the{" "}
+                {targetBand} Python Certificate). You can click <strong>Revise Answers</strong> above to update your
+                missed questions, or review these lessons in{" "}
+                <strong>{getModuleTitleForBand(targetBand)}</strong>:
               </p>
 
               <div className="mt-3.5 grid grid-cols-1 gap-2.5 sm:grid-cols-2">
@@ -911,6 +1024,15 @@ export function CertificationExam({
                       </code>
                     </pre>
                   </div>
+
+                  {currentAnswer.lastResult.returnValue !== null && (
+                    <div>
+                      <p className="mb-1.5 text-sm font-medium text-slate-600">Return Value</p>
+                      <pre className="overflow-x-auto rounded-lg border border-slate-200 bg-slate-50 px-4 py-2.5 font-mono text-sm text-slate-800">
+                        <code>{currentAnswer.lastResult.returnValue}</code>
+                      </pre>
+                    </div>
+                  )}
 
                   {currentAnswer.lastResult.errorType && (
                     <div className="space-y-2.5 rounded-lg border border-red-200 bg-red-50/70 p-4">
