@@ -1,4 +1,4 @@
-# Python Path
+# Python Path Assessment
 
 A free, privacy-first interactive Python self-study course and certification studio built around zero-storage UK GDPR principles. All Python execution, automated grading, progress tracking, and PDF certificate generation run directly in the learner's browser with no accounts, no cookies, and no backend user storage.
 
@@ -24,7 +24,7 @@ A free, privacy-first interactive Python self-study course and certification stu
   Learners can choose a focused single-level exam (**Beginner**, **Intermediate**, or **Advanced** — 5 coding challenges each, requiring at least `4 / 5` to pass) or take the **Full Tiered Assessment** across all 15 challenges with sequential `4 / 5` band thresholds. Exam submissions are validated quietly against hidden Python `assert` tests, with an optional **Show Hint** toggle available (sample solutions are omitted in exams), and unsuccessful attempts recommend specific Self-Study lessons to review.
 
 - **Live Executive Certificate & Client-Side PDF Export**  
-  Passing a single level unlocks a parchment-and-navy **Certificate of Completion** (`Python Path — [Beginner / Intermediate / Advanced] Python Certificate`), while passing all three tiers in the Full Tiered Assessment unlocks a distinct gold-framed **Complete Python Certificate** (`ALL 3 TIERS` seal). Learners can enter or edit their name right before exporting and download a high-resolution A4 landscape PDF generated locally via HTML5 Canvas (`2×` scale) and `jsPDF`, featuring a Completion Date (`DD/MM/YYYY`) and an on-device **Certificate ID** (`CERT-XXXXXX`).
+  Passing a single level unlocks a parchment-and-navy **Certificate of Completion** (`Python Path Assessment — [Beginner / Intermediate / Advanced] Python Certificate`), while passing all three tiers in the Full Tiered Assessment unlocks a distinct gold-framed **Complete Python Certificate** (`ALL 3 TIERS` seal). Learners can enter or edit their name right before exporting and download a high-resolution A4 landscape PDF generated locally via HTML5 Canvas (`2×` scale) and `jsPDF`, featuring a Completion Date (`DD/MM/YYYY`) and an on-device **Certificate ID** (`CERT-XXXXXX`).
 
   Sample certificate PDF: [python-path-complete-certificate-emma-hicks.pdf](https://github.com/user-attachments/files/35475492/python-path-complete-certificate-emma-hicks.pdf)
 

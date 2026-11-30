@@ -104,7 +104,7 @@ export default function App() {
             }}
             className="text-2xl sm:text-3xl font-bold tracking-tight text-slate-900 whitespace-nowrap shrink-0"
           >
-            Python Path
+            Python Path Assessment
           </a>
 
           <nav
@@ -257,7 +257,7 @@ export default function App() {
 
             <div className="space-y-3 text-base leading-relaxed text-slate-700">
               <p>
-                Python Path is built to store zero personal data on any server or browser storage mechanism.
+                Python Path Assessment is built to store zero personal data on any server or browser storage mechanism.
               </p>
               <ul className="list-disc space-y-2.5 pl-5 text-base text-slate-600">
                 <li>
@@ -290,7 +290,7 @@ export default function App() {
             </p>
           </div>
           <div className="flex flex-wrap items-center justify-between gap-4 text-sm text-slate-500">
-            <span>Python Path · Created by Emma Hicks</span>
+            <span>Python Path Assessment · Created by Emma Hicks</span>
             <span>Client-Side Execution · Zero Backend User Storage</span>
           </div>
         </div>

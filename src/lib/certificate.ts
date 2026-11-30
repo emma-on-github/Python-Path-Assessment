@@ -26,9 +26,9 @@ export function generateCertificateId(): string {
 
 export function getCertificateTitle(level: CertificateAwardLevel): string {
   if (level === "Complete") {
-    return "Python Path — Complete Python Certificate";
+    return "Python Path Assessment — Complete Python Certificate";
   }
-  return `Python Path — ${level} Python Certificate`;
+  return `Python Path Assessment — ${level} Python Certificate`;
 }
 
 export function getCompetencyLines(level: CertificateAwardLevel): [string, string] {
@@ -124,10 +124,10 @@ export async function downloadCertificatePdf({
     ctx.strokeRect(43, 43, logicalW - 86, logicalH - 86);
 
     ctx.fillStyle = "#fef3c7";
-    ctx.fillRect(150, 74, logicalW - 300, 38);
+    ctx.fillRect(195, 74, logicalW - 390, 38);
     ctx.strokeStyle = "#f59e0b";
     ctx.lineWidth = 1;
-    ctx.strokeRect(150, 74, logicalW - 300, 38);
+    ctx.strokeRect(195, 74, logicalW - 390, 38);
   }
 
   // 4. Top-right circular seal (Gold medallion for Complete, Navy seal for single levels)
@@ -161,7 +161,7 @@ export async function downloadCertificatePdf({
   const centerX = logicalW / 2;
   ctx.textBaseline = "alphabetic";
   ctx.fillStyle = isComplete ? "#92400e" : "#1e3a8a";
-  ctx.font = "700 14.5px 'Plus Jakarta Sans', Helvetica, Arial, sans-serif";
+  ctx.font = "700 13px 'Plus Jakarta Sans', Helvetica, Arial, sans-serif";
   ctx.fillText(getCertificateTitle(awardedLevel).toUpperCase(), centerX, isComplete ? 98 : 102);
 
   ctx.fillStyle = "#0f172a";
@@ -262,7 +262,7 @@ export async function downloadCertificatePdf({
       .toLowerCase()
       .replace(/[^a-z0-9]+/g, "-")
       .replace(/^-|-$/g, "") || "learner";
-  const filename = `python-path-${awardedLevel.toLowerCase()}-certificate-${safeSlug}.pdf`;
+  const filename = `python-path-assessment-${awardedLevel.toLowerCase()}-certificate-${safeSlug}.pdf`;
 
   const pdfBlob = doc.output("blob");
   const blobUrl = URL.createObjectURL(pdfBlob);

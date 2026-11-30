@@ -303,7 +303,7 @@ export function CertificationExam({
                 Choose Your Exam Track · Automated Hidden Tests
               </p>
               <h2 className="mt-0.5 text-2xl font-bold tracking-tight text-slate-900">
-                Python Path Certification Exam
+                Python Path Assessment — Certification Exam
               </h2>
             </div>
           </div>

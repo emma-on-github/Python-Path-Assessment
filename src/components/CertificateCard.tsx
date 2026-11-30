@@ -143,7 +143,7 @@ function CertificateCanvas({
                       display: "inline-block",
                       backgroundColor: "#fef3c7",
                       border: "1px solid #f59e0b",
-                      padding: "8px 26px",
+                      padding: "7px 20px",
                       marginBottom: "2px",
                     }
                   : undefined
@@ -151,9 +151,9 @@ function CertificateCanvas({
             >
               <p
                 style={{
-                  fontSize: "14.5px",
+                  fontSize: "13px",
                   fontWeight: 700,
-                  letterSpacing: "0.09em",
+                  letterSpacing: "0.08em",
                   textTransform: "uppercase",
                   color: isComplete ? "#92400e" : "#1e3a8a",
                   margin: 0,
