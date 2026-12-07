@@ -278,10 +278,11 @@ export default function App() {
                 </li>
                 <li>
                   <strong className="font-semibold text-[#111816]">
-                    Local WebAssembly Execution &amp; On-Device Certificates:
+                    Local WebAssembly Execution &amp; On-Device Completion Records:
                   </strong>{" "}
                   All Python code, hidden exam test assertions, and PDF certificate rendering run directly inside your
-                  browser.
+                  browser. Certificates are informal educational completion records for personal self-study and are not
+                  a recognised qualification or credential.
                 </li>
               </ul>
             </div>
@@ -291,18 +292,25 @@ export default function App() {
 
       <footer className="border-t border-[#DDE2DD] bg-white print:hidden">
         <div className="mx-auto max-w-7xl px-4 py-5 sm:px-6">
-          <div className="mb-3 flex items-start gap-2.5 border-b border-[#ECEFEA] pb-3.5">
-            <ShieldCheck className="mt-0.5 h-4 w-4 shrink-0 text-[#0F5C4D]" aria-hidden="true" />
-            <p className="text-sm leading-relaxed text-[#424E4A]">
-              <strong className="font-semibold text-[#111816]">Zero-Storage UK GDPR Privacy Notice:</strong> Python
-              runs locally in your browser via WebAssembly. Lesson progress, exam answers, and optional learner names
-              stay strictly in temporary page memory and are never saved to cookies, local storage, or any backend
-              server.
+          <div className="mb-3 space-y-2 border-b border-[#ECEFEA] pb-3.5">
+            <div className="flex items-start gap-2.5">
+              <ShieldCheck className="mt-0.5 h-4 w-4 shrink-0 text-[#0F5C4D]" aria-hidden="true" />
+              <p className="text-sm leading-relaxed text-[#424E4A]">
+                <strong className="font-semibold text-[#111816]">Zero-Storage UK GDPR Privacy Notice:</strong> Python
+                runs locally in your browser via WebAssembly. Lesson progress, exam answers, and optional learner names
+                stay strictly in temporary page memory and are never saved to cookies, local storage, or any backend
+                server.
+              </p>
+            </div>
+            <p className="pl-6 text-sm leading-relaxed text-[#424E4A]">
+              <strong className="font-semibold text-[#111816]">Educational Disclaimer:</strong> Assessments and
+              certificates issued on this site are informal educational completion records only and do not constitute a
+              recognised qualification or credential.
             </p>
           </div>
           <div className="flex flex-wrap items-center justify-between gap-4 text-sm text-[#63706B]">
             <span>Python Path Assessment · Created by Emma Hicks</span>
-            <span>Client-Side Execution · Zero Backend User Storage</span>
+            <span>Client-Side Self-Study · Informal Completion Records Only</span>
           </div>
         </div>
       </footer>

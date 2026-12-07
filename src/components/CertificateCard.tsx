@@ -43,7 +43,7 @@ function CertificateCanvas({
         color: "#0f172a",
         padding: "20px",
         boxSizing: "border-box",
-        fontFamily: "'Plus Jakarta Sans', system-ui, -apple-system, sans-serif",
+        fontFamily: "'DM Sans', system-ui, -apple-system, sans-serif",
         position: "relative",
       }}
     >
@@ -66,7 +66,7 @@ function CertificateCanvas({
             border: isComplete ? "2.5px solid #1e3a8a" : "1.5px solid #d97706",
             outline: isComplete ? "1px solid #f59e0b" : "none",
             outlineOffset: isComplete ? "-7px" : "0px",
-            padding: "40px 54px 26px 54px",
+            padding: "36px 54px 20px 54px",
             boxSizing: "border-box",
             position: "relative",
             display: "flex",
@@ -109,14 +109,14 @@ function CertificateCanvas({
             >
               <span
                 style={{
-                  fontSize: "8.5px",
+                  fontSize: "8px",
                   fontWeight: 700,
                   letterSpacing: "0.08em",
                   color: isComplete ? "#fef3c7" : "#fde68a",
                   lineHeight: 1.25,
                 }}
               >
-                {isComplete ? "ALL 3 TIERS" : "VERIFIED •"}
+                {isComplete ? "ALL 3 TIERS" : "SELF-STUDY"}
               </span>
               <span
                 style={{
@@ -185,7 +185,7 @@ function CertificateCanvas({
                 fontWeight: 500,
               }}
             >
-              This certificate is proudly presented to
+              This informal completion record is presented to
             </p>
           </div>
 
@@ -281,11 +281,11 @@ function CertificateCanvas({
                     color: "#334155",
                   }}
                 >
-                  Lead Systems &amp; Data Instructor
+                  Creator, Python Path Assessment
                 </div>
               </div>
 
-              {/* Right Column: Completion Date & Certificate ID */}
+              {/* Right Column: Completion Date & Record ID */}
               <div style={{ textAlign: "right" }}>
                 <div
                   style={{
@@ -330,7 +330,7 @@ function CertificateCanvas({
                         color: "#64748b",
                       }}
                     >
-                      Certificate ID
+                      Record ID
                     </div>
                     <div
                       style={{
@@ -351,14 +351,18 @@ function CertificateCanvas({
 
             <div
               style={{
-                marginTop: "18px",
+                marginTop: "14px",
                 textAlign: "center",
-                fontSize: "11px",
+                fontSize: "10.5px",
                 fontWeight: 600,
                 color: "#475569",
+                lineHeight: 1.45,
               }}
             >
-              Verified Client-Side Execution · Zero-Storage UK GDPR Compliant
+              <div>Client-Side Self-Study Assessment · Zero-Storage UK GDPR Compliant</div>
+              <div style={{ color: "#334155", marginTop: "2px" }}>
+                Informal educational completion record only — not a formally recognised qualification or credential.
+              </div>
             </div>
           </div>
         </div>
@@ -429,11 +433,14 @@ export function CertificateCard({
           </div>
           <div>
             <p className="text-sm font-semibold text-[#0F5C4D]">
-              Certificate Unlocked · {awardedLevel === "Complete" ? "All 3 Tiers Completed" : `${awardedLevel} Level`}
+              Completion Record Unlocked · {awardedLevel === "Complete" ? "All 3 Tiers Completed" : `${awardedLevel} Level`}
             </p>
             <h3 className="mt-0.5 font-display text-xl font-bold tracking-tight text-[#111816]">
               {getCertificateTitle(awardedLevel)}
             </h3>
+            <p className="mt-1 text-sm text-[#424E4A]">
+              Informal educational completion record only — not a formally recognised qualification or credential.
+            </p>
           </div>
         </div>
 

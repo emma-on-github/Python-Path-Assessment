@@ -240,11 +240,11 @@ export function HomePage({
         <div className="flex flex-col justify-between gap-4 rounded-xl border border-[#DDE2DD] bg-white p-6 sm:flex-row sm:items-center">
           <div>
             <h2 className="font-display text-lg font-bold text-[#111816]">
-              Ready for Your Certificate?
+              Ready for Your Completion Record?
             </h2>
             <p className="mt-1 text-sm leading-relaxed text-[#424E4A]">
-              Take a Beginner, Intermediate, or Advanced exam—or the full assessment—to earn an on-device Python
-              Certificate.
+              Take a Beginner, Intermediate, or Advanced exam—or the full assessment—to download an informal
+              educational completion certificate (not a recognised qualification or credential).
             </p>
           </div>
           <button

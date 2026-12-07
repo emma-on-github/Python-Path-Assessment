@@ -59,13 +59,13 @@ export function getCompetencyLines(level: CertificateAwardLevel): [string, strin
 export function getCompetencyParagraph(level: CertificateAwardLevel): string {
   switch (level) {
     case "Beginner":
-      return "for passing the Beginner Python Certification Exam, demonstrating solid command of core Python skills:";
+      return "for completing the Beginner Python self-study assessment, demonstrating foundational understanding of:";
     case "Intermediate":
-      return "for passing the Intermediate Python Certification Exam, demonstrating proficiency across:";
+      return "for completing the Intermediate Python self-study assessment, demonstrating practical understanding of:";
     case "Advanced":
-      return "for passing the Advanced Python Certification Exam, demonstrating expertise across:";
+      return "for completing the Advanced Python self-study assessment, demonstrating applied understanding of:";
     case "Complete":
-      return "for successfully completing all three tiers of the Python Path Assessment, demonstrating full-curriculum mastery across:";
+      return "for completing all three tiers of the Python Path Assessment self-study track across:";
   }
 }
 
@@ -150,18 +150,18 @@ export async function downloadCertificatePdf({
   ctx.textAlign = "center";
   ctx.textBaseline = "middle";
   ctx.fillStyle = isComplete ? "#fef3c7" : "#fde68a";
-  ctx.font = "700 8.5px 'Plus Jakarta Sans', Helvetica, Arial, sans-serif";
-  ctx.fillText(isComplete ? "ALL 3 TIERS" : "VERIFIED •", sealX, sealY - 9);
+  ctx.font = "700 8px 'DM Sans', Helvetica, Arial, sans-serif";
+  ctx.fillText(isComplete ? "ALL 3 TIERS" : "SELF-STUDY", sealX, sealY - 9);
 
   ctx.fillStyle = "#ffffff";
-  ctx.font = "700 10.5px 'Plus Jakarta Sans', Helvetica, Arial, sans-serif";
+  ctx.font = "700 10.5px 'DM Sans', Helvetica, Arial, sans-serif";
   ctx.fillText(awardedLevel.toUpperCase(), sealX, sealY + 8);
 
   // 5. Header Section
   const centerX = logicalW / 2;
   ctx.textBaseline = "alphabetic";
   ctx.fillStyle = isComplete ? "#92400e" : "#1e3a8a";
-  ctx.font = "700 13px 'Plus Jakarta Sans', Helvetica, Arial, sans-serif";
+  ctx.font = "700 13px 'DM Sans', Helvetica, Arial, sans-serif";
   ctx.fillText(getCertificateTitle(awardedLevel).toUpperCase(), centerX, isComplete ? 98 : 102);
 
   ctx.fillStyle = "#0f172a";
@@ -169,8 +169,8 @@ export async function downloadCertificatePdf({
   ctx.fillText("Certificate of Completion", centerX, 160);
 
   ctx.fillStyle = "#475569";
-  ctx.font = "500 14px 'Plus Jakarta Sans', Helvetica, Arial, sans-serif";
-  ctx.fillText("This certificate is proudly presented to", centerX, 200);
+  ctx.font = "500 14px 'DM Sans', Helvetica, Arial, sans-serif";
+  ctx.fillText("This informal completion record is presented to", centerX, 200);
 
   // 6. Recipient Name & Gold Divider Rule
   const cleanName = recipientName.trim() || "Recipient";
@@ -188,7 +188,7 @@ export async function downloadCertificatePdf({
 
   // 7. Tailored Competency Summary & Skills Band
   ctx.fillStyle = "#334155";
-  ctx.font = "400 13.5px 'Plus Jakarta Sans', Helvetica, Arial, sans-serif";
+  ctx.font = "400 13.5px 'DM Sans', Helvetica, Arial, sans-serif";
   ctx.fillText(getCompetencyParagraph(awardedLevel), centerX, 336);
 
   const [line1, line2] = getCompetencyLines(awardedLevel);
@@ -204,46 +204,54 @@ export async function downloadCertificatePdf({
   ctx.stroke();
 
   ctx.fillStyle = "#1e293b";
-  ctx.font = "600 12.5px 'Plus Jakarta Sans', Helvetica, Arial, sans-serif";
+  ctx.font = "600 12.5px 'DM Sans', Helvetica, Arial, sans-serif";
   ctx.fillText(line1, centerX, 394);
   ctx.fillText(line2, centerX, 415);
 
-  // 8. Balanced Two-Column Footer + Verification Note
+  // 8. Balanced Two-Column Footer + Informal Record Disclaimer
   ctx.textAlign = "left";
   ctx.fillStyle = "#1e3a8a";
   ctx.font = "italic 600 26px 'Playfair Display', Georgia, 'Times New Roman', serif";
-  ctx.fillText("Emma Hicks", 90, 548);
+  ctx.fillText("Emma Hicks", 90, 540);
 
   ctx.strokeStyle = "#94a3b8";
   ctx.lineWidth = 1;
   ctx.beginPath();
-  ctx.moveTo(90, 558);
-  ctx.lineTo(390, 558);
+  ctx.moveTo(90, 550);
+  ctx.lineTo(390, 550);
   ctx.stroke();
 
   ctx.fillStyle = "#334155";
-  ctx.font = "600 12px 'Plus Jakarta Sans', Helvetica, Arial, sans-serif";
-  ctx.fillText("Lead Systems & Data Instructor", 90, 578);
+  ctx.font = "600 12px 'DM Sans', Helvetica, Arial, sans-serif";
+  ctx.fillText("Creator, Python Path Assessment", 90, 570);
 
   ctx.textAlign = "right";
   ctx.fillStyle = "#64748b";
-  ctx.font = "700 10px 'Plus Jakarta Sans', Helvetica, Arial, sans-serif";
-  ctx.fillText("COMPLETION DATE", 730, 540);
-  ctx.fillText("CERTIFICATE ID", 900, 540);
+  ctx.font = "700 10px 'DM Sans', Helvetica, Arial, sans-serif";
+  ctx.fillText("COMPLETION DATE", 730, 532);
+  ctx.fillText("RECORD ID", 900, 532);
 
   ctx.fillStyle = "#0f172a";
-  ctx.font = "700 14px 'Plus Jakarta Sans', Helvetica, Arial, sans-serif";
-  ctx.fillText(completionDate, 730, 562);
+  ctx.font = "700 14px 'DM Sans', Helvetica, Arial, sans-serif";
+  ctx.fillText(completionDate, 730, 554);
 
   ctx.fillStyle = "#1e3a8a";
   ctx.font = "600 14px 'JetBrains Mono', 'Courier New', monospace";
-  ctx.fillText(certificateId, 900, 562);
+  ctx.fillText(certificateId, 900, 554);
 
-  // Bottom Certificate Verification Footer Note
+  // Bottom Certificate Verification & Informal Qualification Disclaimer
   ctx.textAlign = "center";
   ctx.fillStyle = "#475569";
-  ctx.font = "600 11px 'Plus Jakarta Sans', Helvetica, Arial, sans-serif";
-  ctx.fillText("Verified Client-Side Execution  ·  Zero-Storage UK GDPR Compliant", centerX, 634);
+  ctx.font = "600 10.5px 'DM Sans', Helvetica, Arial, sans-serif";
+  ctx.fillText("Client-Side Self-Study Assessment  ·  Zero-Storage UK GDPR Compliant", centerX, 620);
+
+  ctx.fillStyle = "#334155";
+  ctx.font = "600 10.5px 'DM Sans', Helvetica, Arial, sans-serif";
+  ctx.fillText(
+    "Informal educational completion record only — not a formally recognised qualification or credential.",
+    centerX,
+    638
+  );
 
   // Export single-page A4 landscape PDF
   const imgData = canvas.toDataURL("image/png", 1.0);
