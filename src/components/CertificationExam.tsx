@@ -304,22 +304,22 @@ export function CertificationExam({
   if (examState.phase === "intro") {
     return (
       <section aria-label="Certification Exam Introduction" className="mx-auto max-w-4xl">
-        <div className="rounded-xl border border-slate-200 bg-white p-6 sm:p-8">
-          <div className="mb-6 flex items-start gap-3.5 border-b border-slate-200 pb-5">
-            <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-lg border border-sky-200 bg-sky-50 text-sky-700">
+        <div className="rounded-xl border border-[#DDE2DD] bg-white p-6 sm:p-8">
+          <div className="mb-6 flex items-start gap-3.5 border-b border-[#E6EAE6] pb-5">
+            <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-lg border border-[#B8DDD3] bg-[#ECF5F2] text-[#0F5C4D]">
               <ClipboardCheck className="h-6 w-6" aria-hidden="true" />
             </div>
             <div>
-              <p className="text-sm font-semibold text-sky-700">
+              <p className="text-sm font-semibold text-[#0F5C4D]">
                 Choose Your Exam Track · Automated Hidden Tests
               </p>
-              <h2 className="mt-0.5 text-2xl font-bold tracking-tight text-slate-900">
+              <h2 className="mt-0.5 font-display text-2xl font-bold tracking-tight text-[#111816]">
                 Python Path Assessment — Certification Exam
               </h2>
             </div>
           </div>
 
-          <p className="text-base leading-relaxed text-slate-700">
+          <p className="text-base leading-relaxed text-[#424E4A]">
             Select a single certification level to focus on right now, or take the Full Tiered Assessment across all 15
             questions. Your code runs locally against automated Python assertions, with optional hints available if you
             need a nudge.
@@ -340,31 +340,31 @@ export function CertificationExam({
                       currentIndex: 0,
                     }))
                   }
-                  className={`flex items-start justify-between gap-4 rounded-lg border p-4 text-left transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sky-600 ${
+                  className={`flex items-start justify-between gap-4 rounded-lg border p-4 text-left transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0F5C4D] ${
                     isSelected
-                      ? "border-sky-600 bg-sky-50/70"
-                      : "border-slate-200 bg-slate-50/70 hover:bg-slate-100/70"
+                      ? "border-[#0F5C4D] bg-[#ECF5F2]/70"
+                      : "border-[#DDE2DD] bg-[#F7F8F6] hover:bg-[#ECEFEA]"
                   }`}
                 >
                   <div className="min-w-0 flex-1">
                     <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
-                      <p className="text-base font-bold text-slate-900">{track.title}</p>
+                      <p className="font-display text-base font-bold text-[#111816]">{track.title}</p>
                       <span
                         className={`text-sm font-semibold ${
-                          isSelected ? "text-sky-700" : "text-slate-500"
+                          isSelected ? "text-[#0F5C4D]" : "text-[#63706B]"
                         }`}
                       >
                         {track.badge}
                       </span>
                     </div>
-                    <p className="mt-1 text-sm leading-relaxed text-slate-600">{track.description}</p>
+                    <p className="mt-1 text-sm leading-relaxed text-[#424E4A]">{track.description}</p>
                   </div>
 
                   <span
                     className={`mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full border ${
                       isSelected
-                        ? "border-sky-600 bg-sky-600 text-white"
-                        : "border-slate-300 bg-white"
+                        ? "border-[#0F5C4D] bg-[#0F5C4D] text-white"
+                        : "border-[#C2CBC3] bg-white"
                     }`}
                     aria-hidden="true"
                   >
@@ -376,9 +376,9 @@ export function CertificationExam({
           </div>
 
           {/* Optional Learner Name Input */}
-          <div className="mt-6 flex flex-col gap-4 border-t border-slate-200 pt-6 sm:flex-row sm:items-end">
+          <div className="mt-6 flex flex-col gap-4 border-t border-[#E6EAE6] pt-6 sm:flex-row sm:items-end">
             <div className="flex-1">
-              <label htmlFor="exam-learner-name" className="mb-1.5 block text-base font-medium text-slate-800">
+              <label htmlFor="exam-learner-name" className="mb-1.5 block text-base font-medium text-[#111816]">
                 Learner Name (optional — used only on your on-device certificate)
               </label>
               <input
@@ -388,7 +388,7 @@ export function CertificationExam({
                 onChange={(e) => onLearnerNameChange(e.target.value)}
                 placeholder="e.g., Jordan Taylor"
                 maxLength={80}
-                className="w-full rounded-lg border border-slate-300 bg-white px-4 py-2.5 text-base text-slate-900 placeholder:text-slate-400 focus:border-sky-600 focus:outline-none focus:ring-2 focus:ring-sky-600/20"
+                className="w-full rounded-lg border border-[#CFD6CF] bg-white px-4 py-2.5 text-base text-[#111816] placeholder:text-[#86938E] focus:border-[#0F5C4D] focus:outline-none focus:ring-2 focus:ring-[#0F5C4D]/20"
               />
             </div>
 
@@ -402,7 +402,7 @@ export function CertificationExam({
                   currentIndex: 0,
                 }))
               }
-              className="inline-flex h-[46px] items-center justify-center gap-2 rounded-lg bg-sky-600 px-6 py-2.5 text-base font-semibold text-white transition-colors hover:bg-sky-700 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sky-600 disabled:cursor-not-allowed disabled:bg-slate-300 disabled:text-slate-600 whitespace-nowrap shrink-0"
+              className="inline-flex h-[46px] items-center justify-center gap-2 rounded-lg bg-[#0F5C4D] px-6 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-[#0B463A] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0F5C4D] disabled:cursor-not-allowed disabled:bg-[#D5DCD6] disabled:text-[#63706B] whitespace-nowrap shrink-0"
             >
               {engineStatus === "loading" ? (
                 <>
@@ -456,16 +456,16 @@ export function CertificationExam({
       <div className="mx-auto max-w-5xl space-y-6">
         <section
           aria-label="Exam Results Summary"
-          className="rounded-xl border border-slate-200 bg-white p-6 sm:p-7 print:hidden"
+          className="rounded-xl border border-[#DDE2DD] bg-white p-6 sm:p-7 print:hidden"
         >
-          <div className="mb-5 flex flex-col justify-between gap-4 border-b border-slate-200 pb-5 sm:flex-row sm:items-center">
+          <div className="mb-5 flex flex-col justify-between gap-4 border-b border-[#E6EAE6] pb-5 sm:flex-row sm:items-center">
             <div>
-              <p className="text-xs font-semibold text-sky-700">
+              <p className="text-xs font-semibold text-[#0F5C4D] tabular-nums">
                 {examState.selectedTrack === "Full"
                   ? `Full Exam Graded · ${bandSummary.activePassed} of 15 Passed`
                   : `${examState.selectedTrack} Exam Graded · ${bandSummary.activePassed} of 5 Passed`}
               </p>
-              <h2 className="mt-0.5 text-2xl font-bold tracking-tight text-slate-900">
+              <h2 className="mt-0.5 font-display text-2xl font-bold tracking-tight text-[#111816]">
                 {bandSummary.awardedLevel === "Complete"
                   ? "Congratulations! You completed all 3 tiers and earned the Complete Python Certificate"
                   : bandSummary.awardedLevel
@@ -478,14 +478,14 @@ export function CertificationExam({
               <button
                 type="button"
                 onClick={handleChooseAnotherLevel}
-                className="inline-flex items-center gap-2 rounded-lg border border-slate-300 bg-white px-3.5 py-2 text-sm font-semibold text-slate-700 transition-colors hover:bg-slate-50 whitespace-nowrap shrink-0"
+                className="inline-flex h-10 items-center gap-2 rounded-lg border border-[#CFD6CF] bg-white px-3.5 py-2 text-sm font-semibold text-[#424E4A] transition-colors hover:bg-[#F5F6F4] whitespace-nowrap shrink-0"
               >
                 <span>Choose Level</span>
               </button>
               <button
                 type="button"
                 onClick={handleReviseExam}
-                className="inline-flex items-center gap-2 rounded-lg border border-sky-300 bg-sky-50 px-3.5 py-2 text-sm font-semibold text-sky-800 transition-colors hover:bg-sky-100 whitespace-nowrap shrink-0"
+                className="inline-flex h-10 items-center gap-2 rounded-lg border border-[#B8DDD3] bg-[#ECF5F2] px-3.5 py-2 text-sm font-semibold text-[#0B463A] transition-colors hover:bg-[#DFF0EA] whitespace-nowrap shrink-0"
               >
                 <ArrowLeft className="h-4 w-4" aria-hidden="true" />
                 <span>Revise Answers</span>
@@ -493,7 +493,7 @@ export function CertificationExam({
               <button
                 type="button"
                 onClick={handleRetakeExam}
-                className="inline-flex items-center gap-2 rounded-lg border border-slate-300 bg-white px-3.5 py-2 text-sm font-semibold text-slate-800 transition-colors hover:bg-slate-50 whitespace-nowrap shrink-0"
+                className="inline-flex h-10 items-center gap-2 rounded-lg border border-[#CFD6CF] bg-white px-3.5 py-2 text-sm font-semibold text-[#111816] transition-colors hover:bg-[#F5F6F4] whitespace-nowrap shrink-0"
               >
                 <RotateCcw className="h-4 w-4" aria-hidden="true" />
                 <span>Start Fresh</span>
@@ -506,17 +506,17 @@ export function CertificationExam({
               <div
                 className={`rounded-lg border p-4 ${
                   bandSummary.beginnerPassed
-                    ? "border-emerald-200 bg-emerald-50/70"
+                    ? "border-[#B8DDD3] bg-[#ECF5F2]/70"
                     : "border-amber-200 bg-amber-50/70"
                 }`}
               >
                 <div className="flex items-center justify-between text-sm font-semibold">
-                  <span className="text-slate-700">Beginner Band</span>
-                  <span className={bandSummary.beginnerPassed ? "text-emerald-700" : "text-amber-800"}>
+                  <span className="text-[#424E4A]">Beginner Band</span>
+                  <span className={bandSummary.beginnerPassed ? "text-[#0F5C4D]" : "text-amber-800"}>
                     {bandSummary.beginnerPassed ? "Passed" : "Needs 4/5"}
                   </span>
                 </div>
-                <p className="mt-1.5 text-2xl font-bold text-slate-900 tabular-nums">
+                <p className="mt-1.5 font-display text-2xl font-bold text-[#111816] tabular-nums">
                   {bandSummary.beginnerScore} / 5
                 </p>
               </div>
@@ -524,13 +524,13 @@ export function CertificationExam({
               <div
                 className={`rounded-lg border p-4 ${
                   bandSummary.intermediatePassed
-                    ? "border-emerald-200 bg-emerald-50/70"
-                    : "border-slate-200 bg-slate-50"
+                    ? "border-[#B8DDD3] bg-[#ECF5F2]/70"
+                    : "border-[#DDE2DD] bg-[#F7F8F6]"
                 }`}
               >
                 <div className="flex items-center justify-between text-sm font-semibold">
-                  <span className="text-slate-700">Intermediate Band</span>
-                  <span className={bandSummary.intermediatePassed ? "text-emerald-700" : "text-slate-600"}>
+                  <span className="text-[#424E4A]">Intermediate Band</span>
+                  <span className={bandSummary.intermediatePassed ? "text-[#0F5C4D]" : "text-[#63706B]"}>
                     {bandSummary.intermediatePassed
                       ? "Passed"
                       : !bandSummary.beginnerPassed
@@ -538,7 +538,7 @@ export function CertificationExam({
                         : "Needs 4/5"}
                   </span>
                 </div>
-                <p className="mt-1.5 text-2xl font-bold text-slate-900 tabular-nums">
+                <p className="mt-1.5 font-display text-2xl font-bold text-[#111816] tabular-nums">
                   {bandSummary.intermediateScore} / 5
                 </p>
               </div>
@@ -546,13 +546,13 @@ export function CertificationExam({
               <div
                 className={`rounded-lg border p-4 ${
                   bandSummary.advancedPassed
-                    ? "border-emerald-200 bg-emerald-50/70"
-                    : "border-slate-200 bg-slate-50"
+                    ? "border-[#B8DDD3] bg-[#ECF5F2]/70"
+                    : "border-[#DDE2DD] bg-[#F7F8F6]"
                 }`}
               >
                 <div className="flex items-center justify-between text-sm font-semibold">
-                  <span className="text-slate-700">Advanced Band</span>
-                  <span className={bandSummary.advancedPassed ? "text-emerald-700" : "text-slate-600"}>
+                  <span className="text-[#424E4A]">Advanced Band</span>
+                  <span className={bandSummary.advancedPassed ? "text-[#0F5C4D]" : "text-[#63706B]"}>
                     {bandSummary.advancedPassed
                       ? "Passed"
                       : !bandSummary.intermediatePassed
@@ -560,7 +560,7 @@ export function CertificationExam({
                         : "Needs 4/5"}
                   </span>
                 </div>
-                <p className="mt-1.5 text-2xl font-bold text-slate-900 tabular-nums">
+                <p className="mt-1.5 font-display text-2xl font-bold text-[#111816] tabular-nums">
                   {bandSummary.advancedScore} / 5
                 </p>
               </div>
@@ -569,17 +569,17 @@ export function CertificationExam({
             <div
               className={`rounded-lg border p-4 ${
                 bandSummary.awardedLevel
-                  ? "border-emerald-200 bg-emerald-50/70"
+                  ? "border-[#B8DDD3] bg-[#ECF5F2]/70"
                   : "border-amber-200 bg-amber-50/70"
               }`}
             >
               <div className="flex items-center justify-between text-sm font-semibold">
-                <span className="text-slate-700">{examState.selectedTrack} Track Score</span>
-                <span className={bandSummary.awardedLevel ? "text-emerald-700" : "text-amber-800"}>
+                <span className="text-[#424E4A]">{examState.selectedTrack} Track Score</span>
+                <span className={bandSummary.awardedLevel ? "text-[#0F5C4D]" : "text-amber-800"}>
                   {bandSummary.awardedLevel ? "Passed (≥ 4/5)" : "Needs 4/5 to Pass"}
                 </span>
               </div>
-              <p className="mt-1.5 text-2xl font-bold text-slate-900 tabular-nums">
+              <p className="mt-1.5 font-display text-2xl font-bold text-[#111816] tabular-nums">
                 {bandSummary.activePassed} / 5
               </p>
             </div>
@@ -587,7 +587,7 @@ export function CertificationExam({
 
           {/* Question-by-Question Feedback */}
           <div className="mt-6">
-            <h3 className="text-base font-bold text-slate-900">Question-by-Question Breakdown</h3>
+            <h3 className="font-display text-base font-bold text-[#111816]">Question-by-Question Breakdown</h3>
             <div className="mt-3 space-y-2.5">
               {activeQuestions.map((q, idx) => {
                 const ans = examState.answersById[q.id];
@@ -608,21 +608,21 @@ export function CertificationExam({
                     key={q.id}
                     className={`flex flex-col justify-between gap-3 rounded-lg border p-3.5 sm:flex-row sm:items-center ${
                       passed
-                        ? "border-emerald-200 bg-emerald-50/40"
+                        ? "border-[#B8DDD3] bg-[#F3FAF7]"
                         : "border-amber-200 bg-amber-50/50"
                     }`}
                   >
                     <div className="min-w-0 flex-1">
                       <div className="flex flex-wrap items-center gap-2 text-sm font-semibold">
                         {passed ? (
-                          <CheckCircle2 className="h-4 w-4 shrink-0 text-emerald-600" aria-hidden="true" />
+                          <CheckCircle2 className="h-4 w-4 shrink-0 text-[#0F5C4D]" aria-hidden="true" />
                         ) : (
                           <AlertCircle className="h-4 w-4 shrink-0 text-amber-700" aria-hidden="true" />
                         )}
-                        <span className="text-slate-900">
+                        <span className="text-[#111816]">
                           Q{idx + 1}: {q.title}
                         </span>
-                        <span className="text-xs font-medium text-slate-500">
+                        <span className="text-xs font-medium text-[#63706B]">
                           ({q.band} · {q.topic})
                         </span>
                       </div>
@@ -644,7 +644,7 @@ export function CertificationExam({
                               currentIndex: idx,
                             }))
                           }
-                          className="rounded-md border border-slate-300 bg-white px-3 py-1.5 text-xs font-semibold text-slate-800 transition-colors hover:bg-slate-50 whitespace-nowrap"
+                          className="rounded-md border border-[#CFD6CF] bg-white px-3 py-1.5 text-xs font-semibold text-[#111816] transition-colors hover:bg-[#F5F6F4] whitespace-nowrap"
                         >
                           Edit Answer
                         </button>
@@ -668,7 +668,7 @@ export function CertificationExam({
           {/* Supportive Breakdown when target band did not reach 4/5 */}
           {showRecommendationBox && (
             <div className="mt-6 rounded-xl border border-amber-200 bg-amber-50/60 p-5">
-              <h3 className="text-base font-bold text-amber-950">
+              <h3 className="font-display text-base font-bold text-amber-950">
                 Recommended Self-Study Lessons Before Retaking
               </h3>
               <p className="mt-1 text-sm leading-relaxed text-amber-900">
@@ -686,7 +686,7 @@ export function CertificationExam({
                     onClick={() =>
                       onReviewLesson(getModuleIdForBand(targetBand), q.recommendedLessonId)
                     }
-                    className="flex items-center justify-between rounded-lg border border-amber-300 bg-white px-3.5 py-2.5 text-left text-xs font-semibold text-slate-800 transition-colors hover:bg-amber-50"
+                    className="flex items-center justify-between rounded-lg border border-amber-300 bg-white px-3.5 py-2.5 text-left text-xs font-semibold text-[#111816] transition-colors hover:bg-amber-50"
                   >
                     <span>
                       {q.topic} — {q.title}
@@ -705,7 +705,7 @@ export function CertificationExam({
                       targetBand === "Beginner" ? "b1" : targetBand === "Intermediate" ? "i1" : "a1"
                     )
                   }
-                  className="inline-flex items-center gap-2 rounded-lg bg-sky-600 px-4 py-2 text-xs font-semibold text-white transition-colors hover:bg-sky-700"
+                  className="inline-flex h-10 items-center gap-2 rounded-lg bg-[#0F5C4D] px-4 py-2 text-xs font-semibold text-white transition-colors hover:bg-[#0B463A]"
                 >
                   <span>Open {getModuleTitleForBand(targetBand)}</span>
                   <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
@@ -741,39 +741,39 @@ export function CertificationExam({
     <div className="space-y-6">
       <section
         aria-label="Certification Exam Progress"
-        className="rounded-xl border border-slate-200 bg-white p-4 sm:p-5"
+        className="rounded-xl border border-[#DDE2DD] bg-white p-4 sm:p-5"
       >
         <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
-          <div className="flex items-center gap-2 text-sm font-semibold text-slate-900 tabular-nums">
+          <div className="flex items-center gap-2 text-sm font-semibold text-[#111816] tabular-nums">
             <span>
               Question {safeIndex + 1} of {activeQuestions.length}
             </span>
-            <span className="text-slate-300" aria-hidden="true">
+            <span className="text-[#B8C4BE]" aria-hidden="true">
               ·
             </span>
-            <span className="text-sky-700">{currentQuestion.band} Band</span>
-            <span className="text-slate-300" aria-hidden="true">
+            <span className="text-[#0F5C4D]">{currentQuestion.band} Band</span>
+            <span className="text-[#B8C4BE]" aria-hidden="true">
               ·
             </span>
-            <span className="font-medium text-slate-600">{currentQuestion.topic}</span>
+            <span className="font-medium text-[#424E4A]">{currentQuestion.topic}</span>
           </div>
 
           <div className="flex flex-wrap items-center gap-2.5">
             <button
               type="button"
               onClick={handleChooseAnotherLevel}
-              className="text-xs font-medium text-slate-600 underline-offset-4 hover:text-slate-900 hover:underline"
+              className="text-xs font-medium text-[#424E4A] underline-offset-4 hover:text-[#111816] hover:underline"
             >
               Change Level
             </button>
-            <span className="text-xs font-medium text-slate-600 tabular-nums">
+            <span className="text-xs font-medium text-[#63706B] tabular-nums">
               {answeredCount} / {activeQuestions.length} answered
             </span>
             <button
               type="button"
               onClick={handleSubmitAndGradeExam}
               disabled={engineStatus !== "ready" || isGradingAll || isRunning}
-              className="inline-flex items-center gap-1.5 rounded-lg bg-emerald-600 px-3.5 py-1.5 text-xs font-semibold text-white transition-colors hover:bg-emerald-700 disabled:cursor-not-allowed disabled:bg-slate-300 disabled:text-slate-600 whitespace-nowrap shrink-0"
+              className="inline-flex h-9 items-center gap-1.5 rounded-lg bg-[#0F5C4D] px-3.5 py-1.5 text-xs font-semibold text-white transition-colors hover:bg-[#0B463A] disabled:cursor-not-allowed disabled:bg-[#D5DCD6] disabled:text-[#63706B] whitespace-nowrap shrink-0"
             >
               {isGradingAll ? (
                 <>
@@ -796,10 +796,10 @@ export function CertificationExam({
           aria-valuemin={0}
           aria-valuemax={activeQuestions.length}
           aria-label="Exam questions answered"
-          className="mb-3.5 h-2 w-full overflow-hidden rounded-full bg-slate-100"
+          className="mb-3.5 h-2 w-full overflow-hidden rounded-full bg-[#E7EBE7]"
         >
           <div
-            className="h-full rounded-full bg-sky-600 transition-all duration-300"
+            className="h-full rounded-full bg-[#0F5C4D] transition-all duration-300"
             style={{ width: `${Math.max(progressPercent, 4)}%` }}
           />
         </div>
@@ -827,12 +827,12 @@ export function CertificationExam({
                   }))
                 }
                 title={`Question ${idx + 1} (${q.band}): ${q.title}`}
-                className={`flex h-9 items-center justify-center gap-1 rounded-lg border text-xs font-semibold tabular-nums transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sky-600 ${
+                className={`flex h-9 items-center justify-center gap-1 rounded-lg border text-xs font-semibold tabular-nums transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0F5C4D] ${
                   isCurrent
-                    ? "border-sky-600 bg-sky-600 text-white"
+                    ? "border-[#0F5C4D] bg-[#0F5C4D] text-white"
                     : isAnswered
-                      ? "border-sky-200 bg-sky-50 text-sky-900 hover:bg-sky-100"
-                      : "border-slate-200 bg-white text-slate-700 hover:bg-slate-50"
+                      ? "border-[#B8DDD3] bg-[#ECF5F2] text-[#0B463A] hover:bg-[#DFF0EA]"
+                      : "border-[#DDE2DD] bg-white text-[#424E4A] hover:bg-[#F5F6F4]"
                 }`}
               >
                 <span>{idx + 1}</span>
@@ -844,30 +844,30 @@ export function CertificationExam({
 
       <div className="grid grid-cols-1 gap-6 lg:grid-cols-12 lg:items-start">
         <section aria-label="Exam Question Prompt" className="lg:col-span-5">
-          <div className="rounded-xl border border-slate-200 bg-white p-6">
-            <div className="mb-2 flex items-center justify-between gap-2 text-sm text-slate-500">
-              <span className="font-semibold text-sky-700">
+          <div className="rounded-xl border border-[#DDE2DD] bg-white p-6">
+            <div className="mb-2 flex items-center justify-between gap-2 text-sm text-[#63706B]">
+              <span className="font-semibold text-[#0F5C4D]">
                 Question {safeIndex + 1} · {currentQuestion.band} Band
               </span>
               <span>{currentQuestion.topic}</span>
             </div>
 
-            <h3 className="text-2xl font-bold tracking-tight text-slate-900">
+            <h3 className="font-display text-2xl font-bold tracking-tight text-[#111816]">
               {currentQuestion.title}
             </h3>
 
-            <p className="mt-3 text-base leading-relaxed text-slate-700">
+            <p className="mt-3 text-base leading-relaxed text-[#424E4A]">
               {currentQuestion.prompt}
             </p>
 
-            <div className="mt-4 rounded-lg border border-slate-200 bg-slate-50 p-4">
-              <p className="text-sm font-semibold text-slate-700">Example</p>
-              <pre className="mt-1.5 overflow-x-auto font-mono text-sm leading-relaxed text-slate-800">
+            <div className="mt-4 rounded-lg border border-[#E3E7E2] bg-[#F7F8F6] p-4">
+              <p className="text-sm font-semibold text-[#111816]">Example</p>
+              <pre className="mt-1.5 overflow-x-auto font-mono text-sm leading-relaxed text-[#111816]">
                 <code>{currentQuestion.exampleSummary}</code>
               </pre>
             </div>
 
-            <div className="mt-4 border-t border-slate-200 pt-4">
+            <div className="mt-4 border-t border-[#E6EAE6] pt-4">
               <button
                 type="button"
                 onClick={() =>
@@ -882,7 +882,7 @@ export function CertificationExam({
                     },
                   }))
                 }
-                className="inline-flex items-center gap-2 rounded-lg border border-slate-300 bg-white px-4 py-2 text-sm font-semibold text-slate-800 transition-colors hover:bg-slate-50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sky-600 whitespace-nowrap shrink-0"
+                className="inline-flex h-10 items-center gap-2 rounded-lg border border-[#CFD6CF] bg-white px-4 py-2 text-sm font-semibold text-[#111816] transition-colors hover:bg-[#F5F6F4] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0F5C4D] whitespace-nowrap shrink-0"
               >
                 <Lightbulb className="h-4 w-4 text-amber-600" aria-hidden="true" />
                 <span>{currentAnswer.hintVisible ? "Hide Hint" : "Show Hint"}</span>
@@ -936,7 +936,7 @@ export function CertificationExam({
               type="button"
               onClick={handleRunCurrentCode}
               disabled={engineStatus !== "ready" || isRunning || isGradingAll}
-              className="inline-flex items-center gap-2 rounded-lg bg-sky-600 px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-sky-700 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sky-600 disabled:cursor-not-allowed disabled:bg-slate-300 disabled:text-slate-600 whitespace-nowrap shrink-0"
+              className="inline-flex h-11 items-center gap-2 rounded-lg bg-[#0F5C4D] px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-[#0B463A] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0F5C4D] disabled:cursor-not-allowed disabled:bg-[#D5DCD6] disabled:text-[#63706B] whitespace-nowrap shrink-0"
             >
               {engineStatus === "loading" || isRunning ? (
                 <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" />
@@ -962,7 +962,7 @@ export function CertificationExam({
                     currentIndex: Math.max(0, safeIndex - 1),
                   }))
                 }
-                className="inline-flex items-center gap-1.5 rounded-lg border border-slate-300 bg-white px-3.5 py-2 text-xs font-semibold text-slate-700 transition-colors hover:bg-slate-50 disabled:cursor-not-allowed disabled:opacity-40 whitespace-nowrap shrink-0"
+                className="inline-flex h-10 items-center gap-1.5 rounded-lg border border-[#CFD6CF] bg-white px-3.5 py-2 text-xs font-semibold text-[#424E4A] transition-colors hover:bg-[#F5F6F4] disabled:cursor-not-allowed disabled:opacity-40 whitespace-nowrap shrink-0"
               >
                 <ArrowLeft className="h-3.5 w-3.5" aria-hidden="true" />
                 <span>Previous</span>
@@ -977,7 +977,7 @@ export function CertificationExam({
                       currentIndex: Math.min(activeQuestions.length - 1, safeIndex + 1),
                     }))
                   }
-                  className="inline-flex items-center gap-1.5 rounded-lg border border-slate-300 bg-white px-3.5 py-2 text-xs font-semibold text-slate-700 transition-colors hover:bg-slate-50 whitespace-nowrap shrink-0"
+                  className="inline-flex h-10 items-center gap-1.5 rounded-lg border border-[#CFD6CF] bg-white px-3.5 py-2 text-xs font-semibold text-[#111816] transition-colors hover:bg-[#F5F6F4] whitespace-nowrap shrink-0"
                 >
                   <span>Next Question</span>
                   <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
@@ -987,7 +987,7 @@ export function CertificationExam({
                   type="button"
                   onClick={handleSubmitAndGradeExam}
                   disabled={engineStatus !== "ready" || isGradingAll || isRunning}
-                  className="inline-flex items-center gap-1.5 rounded-lg bg-emerald-600 px-4 py-2 text-xs font-semibold text-white transition-colors hover:bg-emerald-700 disabled:opacity-50 whitespace-nowrap shrink-0"
+                  className="inline-flex h-10 items-center gap-1.5 rounded-lg bg-[#111816] px-4 py-2 text-xs font-semibold text-white transition-colors hover:bg-[#27332F] disabled:opacity-50 whitespace-nowrap shrink-0"
                 >
                   <Award className="h-3.5 w-3.5" aria-hidden="true" />
                   <span>Submit &amp; Grade Exam</span>
@@ -996,27 +996,27 @@ export function CertificationExam({
             </div>
           </div>
 
-          <div className="overflow-hidden rounded-xl border border-slate-200 bg-white">
-            <div className="flex items-center justify-between border-b border-slate-200 bg-slate-50 px-4 py-2.5">
-              <div className="flex items-center gap-2 text-sm font-semibold text-slate-700">
-                <Terminal className="h-4 w-4 text-slate-500" aria-hidden="true" />
+          <div className="overflow-hidden rounded-xl border border-[#DDE2DD] bg-white">
+            <div className="flex items-center justify-between border-b border-[#E6EAE6] bg-[#F7F8F6] px-4 py-2.5">
+              <div className="flex items-center gap-2 text-sm font-semibold text-[#111816]">
+                <Terminal className="h-4 w-4 text-[#63706B]" aria-hidden="true" />
                 <span>Console Output</span>
               </div>
               {currentAnswer.lastResult && !currentAnswer.lastResult.errorType && (
-                <span className="text-sm text-slate-500">Executed in browser</span>
+                <span className="text-sm text-[#63706B]">Executed in browser</span>
               )}
             </div>
 
             <div className="p-4">
               {!currentAnswer.lastResult ? (
-                <p className="font-mono text-sm text-slate-400">
+                <p className="font-mono text-sm text-[#63706B]">
                   Click &quot;Run Code&quot; to test your Python code in the console before submitting.
                 </p>
               ) : (
                 <div className="space-y-3">
                   <div>
-                    <p className="mb-1.5 text-sm font-medium text-slate-600">Printed Output (stdout)</p>
-                    <pre className="min-h-[48px] overflow-x-auto rounded-lg bg-slate-900 px-4 py-3 font-mono text-base leading-relaxed text-slate-100">
+                    <p className="mb-1.5 text-sm font-medium text-[#424E4A]">Printed Output (stdout)</p>
+                    <pre className="min-h-[48px] overflow-x-auto rounded-lg border border-[#222E33] bg-[#131B1E] px-4 py-3 font-mono text-base leading-relaxed text-[#F1F5F4]">
                       <code>
                         {currentAnswer.lastResult.stdout.length > 0
                           ? currentAnswer.lastResult.stdout
@@ -1027,8 +1027,8 @@ export function CertificationExam({
 
                   {currentAnswer.lastResult.returnValue !== null && (
                     <div>
-                      <p className="mb-1.5 text-sm font-medium text-slate-600">Return Value</p>
-                      <pre className="overflow-x-auto rounded-lg border border-slate-200 bg-slate-50 px-4 py-2.5 font-mono text-sm text-slate-800">
+                      <p className="mb-1.5 text-sm font-medium text-[#424E4A]">Return Value</p>
+                      <pre className="overflow-x-auto rounded-lg border border-[#E3E7E2] bg-[#F7F8F6] px-4 py-2.5 font-mono text-sm text-[#111816]">
                         <code>{currentAnswer.lastResult.returnValue}</code>
                       </pre>
                     </div>
@@ -1045,7 +1045,7 @@ export function CertificationExam({
                         </div>
                       )}
                       {currentAnswer.lastResult.traceback && (
-                        <pre className="overflow-x-auto rounded-md bg-slate-900 px-3.5 py-3 font-mono text-sm leading-relaxed text-red-300">
+                        <pre className="overflow-x-auto rounded-md border border-[#222E33] bg-[#131B1E] px-3.5 py-3 font-mono text-sm leading-relaxed text-red-300">
                           <code>{currentAnswer.lastResult.traceback}</code>
                         </pre>
                       )}

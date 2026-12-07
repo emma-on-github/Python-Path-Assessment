@@ -422,16 +422,16 @@ export function CertificateCard({
   return (
     <section aria-label="On-Device Certificate" className="space-y-6">
       {/* Recipient Name & Actions */}
-      <div className="rounded-xl border border-slate-200 bg-white p-6 print:hidden">
-        <div className="mb-4 flex items-start gap-3.5 border-b border-slate-200 pb-4">
-          <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg border border-emerald-200 bg-emerald-50 text-emerald-700">
+      <div className="rounded-xl border border-[#DDE2DD] bg-white p-6 print:hidden">
+        <div className="mb-4 flex items-start gap-3.5 border-b border-[#E6EAE6] pb-4">
+          <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg border border-[#B8DDD3] bg-[#ECF5F2] text-[#0F5C4D]">
             <Award className="h-5 w-5" aria-hidden="true" />
           </div>
           <div>
-            <p className="text-sm font-semibold text-emerald-700">
+            <p className="text-sm font-semibold text-[#0F5C4D]">
               Certificate Unlocked · {awardedLevel === "Complete" ? "All 3 Tiers Completed" : `${awardedLevel} Level`}
             </p>
-            <h3 className="mt-0.5 text-xl font-bold tracking-tight text-slate-900">
+            <h3 className="mt-0.5 font-display text-xl font-bold tracking-tight text-[#111816]">
               {getCertificateTitle(awardedLevel)}
             </h3>
           </div>
@@ -439,7 +439,7 @@ export function CertificateCard({
 
         <form onSubmit={handleDownloadPdf} className="flex flex-col gap-3 sm:flex-row sm:items-end">
           <div className="flex-1">
-            <label htmlFor="certificate-recipient-name" className="mb-1.5 block text-base font-medium text-slate-800">
+            <label htmlFor="certificate-recipient-name" className="mb-1.5 block text-base font-medium text-[#111816]">
               Recipient Name (updates live on your certificate below)
             </label>
             <input
@@ -454,7 +454,7 @@ export function CertificateCard({
               placeholder="e.g., Jordan Taylor"
               maxLength={80}
               required
-              className="w-full rounded-lg border border-slate-300 bg-white px-4 py-2.5 text-base text-slate-900 placeholder:text-slate-400 focus:border-sky-600 focus:outline-none focus:ring-2 focus:ring-sky-600/20"
+              className="w-full rounded-lg border border-[#CFD6CF] bg-white px-4 py-2.5 text-base text-[#111816] placeholder:text-[#86938E] focus:border-[#0F5C4D] focus:outline-none focus:ring-2 focus:ring-[#0F5C4D]/20"
             />
           </div>
 
@@ -463,7 +463,7 @@ export function CertificateCard({
               type="button"
               onClick={() => window.print()}
               disabled={!recipientName.trim()}
-              className="inline-flex h-[46px] items-center justify-center gap-2 rounded-lg border border-slate-300 bg-white px-4 py-2 text-sm font-semibold text-slate-800 transition-colors hover:bg-slate-50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sky-600 disabled:cursor-not-allowed disabled:opacity-50 whitespace-nowrap shrink-0"
+              className="inline-flex h-[46px] items-center justify-center gap-2 rounded-lg border border-[#CFD6CF] bg-white px-4 py-2 text-sm font-semibold text-[#111816] transition-colors hover:bg-[#F5F6F4] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0F5C4D] disabled:cursor-not-allowed disabled:opacity-50 whitespace-nowrap shrink-0"
             >
               <Printer className="h-4 w-4" aria-hidden="true" />
               <span>Print</span>
@@ -472,7 +472,7 @@ export function CertificateCard({
             <button
               type="submit"
               disabled={!recipientName.trim() || isExporting}
-              className="inline-flex h-[46px] items-center justify-center gap-2 rounded-lg bg-sky-600 px-5 py-2 text-sm font-semibold text-white transition-colors hover:bg-sky-700 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sky-600 disabled:cursor-not-allowed disabled:bg-slate-300 disabled:text-slate-500 whitespace-nowrap shrink-0"
+              className="inline-flex h-[46px] items-center justify-center gap-2 rounded-lg bg-[#0F5C4D] px-5 py-2 text-sm font-semibold text-white transition-colors hover:bg-[#0B463A] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0F5C4D] disabled:cursor-not-allowed disabled:bg-[#D5DCD6] disabled:text-[#63706B] whitespace-nowrap shrink-0"
             >
               {isExporting ? (
                 <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" />
@@ -485,7 +485,7 @@ export function CertificateCard({
         </form>
 
         {downloaded && (
-          <p className="mt-3 text-sm font-medium text-emerald-700">
+          <p className="mt-3 text-sm font-medium text-[#0F5C4D]">
             Landscape PDF certificate generated locally and saved to your downloads folder.
           </p>
         )}
@@ -496,9 +496,9 @@ export function CertificateCard({
       </div>
 
       {/* Live Styled Landscape Certificate Preview */}
-      <div className="rounded-xl border border-slate-200 bg-white p-4 sm:p-6 print:border-0 print:p-0">
-        <div className="mb-3 flex flex-wrap items-center justify-between gap-2 text-sm text-slate-500 print:hidden">
-          <span className="font-semibold text-slate-700">Live Certificate Preview</span>
+      <div className="rounded-xl border border-[#DDE2DD] bg-white p-4 sm:p-6 print:border-0 print:p-0">
+        <div className="mb-3 flex flex-wrap items-center justify-between gap-2 text-sm text-[#63706B] print:hidden">
+          <span className="font-semibold text-[#111816]">Live Certificate Preview</span>
           <span className="font-mono tabular-nums">
             {certificateId} · {completionDate}
           </span>
@@ -506,7 +506,7 @@ export function CertificateCard({
 
         <div
           ref={previewContainerRef}
-          className="w-full overflow-hidden rounded-lg border border-slate-200 bg-slate-100 print:border-0 print:bg-white"
+          className="w-full overflow-hidden rounded-lg border border-[#DDE2DD] bg-[#F5F6F4] print:border-0 print:bg-white"
           style={{ height: `${Math.round(700 * previewScale)}px` }}
         >
           <div

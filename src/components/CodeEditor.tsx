@@ -91,21 +91,21 @@ export function CodeEditor({
   };
 
   return (
-    <div className="overflow-hidden rounded-xl border border-slate-200 bg-slate-900">
-      <div className="flex items-center justify-between border-b border-slate-800 bg-slate-950/70 px-4 py-2.5">
-        <div className="flex items-center gap-2 text-xs text-slate-300">
-          <span className="font-mono font-medium text-slate-100">sandbox.py</span>
-          <span className="text-slate-600" aria-hidden="true">
+    <div className="overflow-hidden rounded-xl border border-[#222E33] bg-[#131B1E]">
+      <div className="flex items-center justify-between border-b border-[#222E33] bg-[#0D1316] px-4 py-2.5">
+        <div className="flex items-center gap-2 text-xs text-[#C6D1CD]">
+          <span className="font-mono font-medium text-[#F1F5F4]">sandbox.py</span>
+          <span className="text-[#4B5E5A]" aria-hidden="true">
             ·
           </span>
-          <span className="hidden text-slate-400 sm:inline">Tab inserts 4 spaces · Ctrl/Cmd + Enter to run</span>
+          <span className="hidden text-[#8DA19B] sm:inline">Tab inserts 4 spaces · Ctrl/Cmd + Enter to run</span>
         </div>
 
         <button
           type="button"
           onClick={onReset}
           disabled={disabled}
-          className="inline-flex items-center gap-1.5 rounded-md px-2.5 py-1 text-xs font-medium text-slate-300 transition-colors hover:bg-slate-800 hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sky-500 disabled:opacity-50 whitespace-nowrap shrink-0"
+          className="inline-flex min-h-[32px] items-center gap-1.5 rounded-md px-2.5 py-1 text-xs font-medium text-[#C6D1CD] transition-colors hover:bg-[#1D282C] hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#34D399] disabled:opacity-50 whitespace-nowrap shrink-0"
         >
           <RotateCcw className="h-3.5 w-3.5" aria-hidden="true" />
           <span>Reset Code</span>
@@ -121,7 +121,7 @@ export function CodeEditor({
       >
         <div
           aria-hidden="true"
-          className="select-none border-r border-slate-800 bg-slate-950/40 px-3.5 py-3.5 text-right font-mono text-sm leading-7 text-slate-500 tabular-nums"
+          className="select-none border-r border-[#222E33] bg-[#0F1619] px-3.5 py-3.5 text-right font-mono text-sm leading-7 text-[#6B807A] tabular-nums"
         >
           {Array.from({ length: lineCount }, (_, i) => (
             <div key={i + 1}>{i + 1}</div>
@@ -140,7 +140,7 @@ export function CodeEditor({
           autoCorrect="off"
           aria-label="Python code editor"
           rows={Math.max(lineCount, minRows)}
-          className="code-editor w-full resize-none bg-transparent px-4 py-3.5 font-mono text-base leading-7 text-slate-100 placeholder:text-slate-500 focus:outline-none"
+          className="code-editor w-full resize-none bg-transparent px-4 py-3.5 font-mono text-base leading-7 text-[#F1F5F4] placeholder:text-[#6B807A] focus:outline-none"
           placeholder="# Write your Python code here..."
         />
       </div>
